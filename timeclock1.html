@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Time Clock</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #222;
+    }
+    .clock-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 28px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+    h1 { margin: 0 0 8px; text-align: center; }
+    .subtitle { margin: 0 0 24px; text-align: center; color: #666; }
+    label { display: block; margin-bottom: 7px; font-weight: bold; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+    .buttons { display: flex; gap: 10px; }
+    button {
+      flex: 1;
+      padding: 12px;
+      border: 0;
+      border-radius: 7px;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    #clockInButton { background: #198754; }
+    #clockOutButton { background: #b02a37; }
+    .status {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f3f4f6;
+    }
+    .status p { margin: 7px 0; }
+    #statusText { font-weight: bold; }
+    #message { min-height: 20px; margin-top: 16px; color: #b02a37; }
+    .current-time { text-align: center; margin: 18px 0 0; color: #555; }
+  </style>
+</head>
+<body>
+  <main class="clock-card">
+    <h1>Employee Time Clock</h1>
+    <p class="subtitle">Clock in and out of your shift</p>
+
+    <label for="employeeId">Employee ID</label>
+    <input id="employeeId" type="number" min="1" placeholder="Enter your employee ID">
+
+    <div class="buttons">
+      <button id="clockInButton" type="button">Clock In</button>
+      <button id="clockOutButton" type="button">Clock Out</button>
+    </div>
+
+    <section class="status" aria-live="polite">
+      <p>Status: <span id="statusText">Not clocked in</sspan></p>
+      <p>Clock-in time: <span id="clockInTime">—</span></p>
+      <p>Clock-out time: <span id="clockOutTime">—</span></p>
+    </section>
+
+    <p id="message" role="status"></p>
+    <p class="current-time">Current time: <span id="currentTime">--:--:--</span></p>
+  </main>
+
+  <script src="timeclock.js"></script>
+</body>
+</html>

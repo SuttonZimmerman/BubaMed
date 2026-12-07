@@ -1,61 +1,105 @@
-// Time Clock Routes
 
-//Clock IN
+const express = require('express');
+const router = express.Router();
+const pool = require('../database');
+
+// CLOCK IN
 router.post('/clock-in', async (req, res) => {
     const { employeeId } = req.body;
 
     try {
+        // Check if employee is already clocked in
+        const existing = await pool.query(`
+            SELECT * FROM TimeClock
+            WHERE PersonID = ? AND ClockOut IS NULL
+        `, [employeeId]);
+
+        if (existing.length > 0) {
+            return res.status(400).json({
+                error: 'Employee is already clocked in.'
+            });
+        }
+
+        const clockInTime = new Date();
+
         const result = await pool.query(`
-            INSERT INTO TimeClock (EmployeeID, ClockInTime)
-            VALUES (?, ?)`, [employeeId, new Date()]);
-        res.status(201).json({ id: result.insertId, employeeId, clockInTime: new Date() });
-    }
-    catch (err) {
+            INSERT INTO TimeClock (PersonID, ClockIn)
+            VALUES (?, ?)
+        `, [employeeId, clockInTime]);
+
+        res.status(201).json({
+            message: 'Clock-in successful',
+            shiftId: Number(result.insertId),
+            employeeId,
+            clockInTime
+        });
+
+    } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
-//Clock OUT
+
+// clock out
 router.post('/clock-out', async (req, res) => {
     const { employeeId } = req.body;
-    
+
     try {
+        const clockOutTime = new Date();
+
         const result = await pool.query(`
             UPDATE TimeClock
-            SET ClockOutTime = ?
-            WHERE EmployeeID = ? AND ClockOutTime IS NULL`, [new Date(), employeeId]);
-        
+            SET ClockOut = ?
+            WHERE PersonID = ?
+            AND ClockOut IS NULL
+        `, [clockOutTime, employeeId]);
+
         if (result.affectedRows === 0) {
-            return res.status(404).json({ error: 'No active clock-in found for this employee' });
+            return res.status(404).json({
+                error: 'No active clock-in found.'
+            });
         }
 
-        res.status(200).json({ message: 'Clock-out successful', employeeId, clockOutTime: new Date() });
+        res.status(200).json({
+            message: 'Clock-out successful',
+            employeeId,
+            clockOutTime
+        });
+
+    } catch (err) {
+        res.status(500).json({ error: err.message });
     }
-    catch (err) {
+});
+
+
+// get clock in status
+router.get('/:employeeId', async (req, res) => {
+    const { employeeId } = req.params;
+
+    try {
+        const result = await pool.query(`
+            SELECT ShiftID, PersonID, ClockIn, ClockOut
+            FROM TimeClock
+            WHERE PersonID = ?
+            ORDER BY ShiftID DESC
+            LIMIT 1
+        `, [employeeId]);
+
+        if (result.length === 0) {
+            return res.status(200).json({
+                clockedIn: false
+            });
+        }
+
+        res.status(200).json({
+            clockedIn: result[0].ClockOut === null,
+            clockInTime: result[0].ClockIn,
+            clockOutTime: result[0].ClockOut
+        });
+
+    } catch (err) {
         res.status(500).json({ error: err.message });
     }
 });
 
 module.exports = router;
-
-//update clock-in and clock-out times
-router.put('/update', async (req, res) => {
-    const { employeeId, clockInTime, clockOutTime } = req.body;
-    
-    try {
-        const result = await pool.query(`
-            UPDATE TimeClock
-            SET ClockInTime = COALESCE(?, ClockInTime), ClockOutTime = COALESCE(?, ClockOutTime)
-            WHERE EmployeeID = ? AND ClockOutTime IS NULL`, [clockInTime, clockOutTime, employeeId]);
-
-        if (result.affectedRows === 0) {
-            return res.status(404).json({ error: 'No active clock-in found for this employee' });
-        }
-
-        res.status(200).json({ message: 'Time updated successfully', employeeId, clockInTime, clockOutTime });
-    }
-    catch (err) {
-        res.status(500).json({ error: err.message });
-    }
-}
-);
