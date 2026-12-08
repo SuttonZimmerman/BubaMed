@@ -18,8 +18,23 @@ app.use('/js', express.static(path.join(frontendDir, 'js')));
 const timeClockRoutes = require('./routes/TimeClock');
 app.use('/api/timeclock', timeClockRoutes);
 
+const breakRoutes = require('./routes/Break');
+app.use('/api/breaks', breakRoutes);
+
 const personRoutes = require('./routes/Person');
 app.use('/api/persons', personRoutes);
+
+const adminPeopleRoutes = require('./routes/AdminPeople');
+app.use('/api/admin/people', adminPeopleRoutes);
+
+const patientMedicationRoutes = require('./routes/PatientMedications');
+app.use('/api/medications', patientMedicationRoutes);
+
+const patientScheduleRoutes = require('./routes/PatientSchedule');
+app.use('/api/schedules', patientScheduleRoutes);
+
+const patientTestRoutes = require('./routes/PatientTest');
+app.use('/api/checkups', patientTestRoutes);
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(frontendDir, 'index.html'));
@@ -32,6 +47,7 @@ const pages = new Set([
     'schedule.html',
     'medication.html',
     'checkup.html',
+    'admin-people.html',
     'timeclock.html'
 ]);
 

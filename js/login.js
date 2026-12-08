@@ -40,9 +40,12 @@ loginForm?.addEventListener('submit', async (event) => {
     }
 
     const user = result.user;
+    const roleCode = String(user.RoleCode);
     sessionStorage.setItem('bubamedEmail', user.Email);
-    sessionStorage.setItem('bubamedRole', user.RoleCode === '100' ? 'Patient' : user.RoleCode);
+    sessionStorage.setItem('bubamedName', user.Name);
     localStorage.setItem('bubamedPersonId', String(user.PersonID));
+    localStorage.setItem('bubamedRoleCode', roleCode);
+    localStorage.setItem('bubamedRole', roleCode === '100' ? 'Patient' : roleCode);
     window.location.href = 'index.html';
   } catch (error) {
     formMessage.textContent = error instanceof Error

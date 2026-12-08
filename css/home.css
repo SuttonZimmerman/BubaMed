@@ -293,6 +293,7 @@ button, a { font: inherit; }
   background: #fff;
   color: var(--ink);
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 .quick-action:hover { border-color: #b8cbc4; background: #fbfdfc; }
@@ -620,6 +621,97 @@ button, a { font: inherit; }
 .break-start:hover { background: #a87530; }
 .break-end { background: #6d8797; }
 .break-end:hover { background: #557180; }
+
+.time-period-card { grid-column: 1 / -1; }
+.time-period-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 22px 18px;
+}
+.time-period-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.time-period-summary span { color: var(--muted); font-size: 11px; }
+.time-period-summary strong { font-family: "Manrope", sans-serif; font-size: 24px; }
+.shift-history { display: grid; gap: 10px; padding: 0 22px 22px; }
+.period-shift-row { padding: 15px; border: 1px solid var(--line); border-radius: 8px; }
+.period-shift-header,
+.period-shift-times,
+.period-break-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.period-shift-header strong { font-size: 13px; }
+.period-shift-header span,
+.period-shift-times,
+.period-break-row { color: var(--muted); font-size: 11px; }
+.period-shift-times { justify-content: flex-start; margin-top: 8px; }
+.period-shift-breaks { display: grid; gap: 7px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.period-shift-breaks > strong { color: var(--ink); font-size: 11px; }
+.access-denied {
+  max-width: 520px;
+  margin: 15vh auto;
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+.access-denied h1 { font-family: "Manrope", sans-serif; font-size: 24px; }
+.access-denied p { color: var(--muted); }
+.access-denied a { color: var(--teal); font-weight: 700; }
+
+.admin-people-card { overflow: hidden; }
+.admin-role-help { margin: 0 22px 10px; color: var(--muted); font-size: 12px; }
+.admin-people-message { min-height: 18px; margin: 8px 22px 12px; text-align: left; }
+.admin-people-message.is-error { color: #a63e39; }
+.admin-table-wrap { overflow-x: auto; }
+.admin-people-table { width: 100%; border-collapse: collapse; text-align: left; }
+.admin-people-table th,
+.admin-people-table td { padding: 13px 18px; border-top: 1px solid var(--line); font-size: 12px; }
+.admin-people-table th { color: var(--muted); font-weight: 800; }
+.admin-people-table td:first-child { color: var(--ink); font-weight: 700; }
+.admin-people-table select {
+  min-width: 140px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.admin-people-table select:focus { outline: 2px solid #9bc9bd; outline-offset: 1px; }
+.role-save-button {
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.role-save-button:disabled { background: #b7c8c2; cursor: not-allowed; }
+.role-protected { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 @media (max-width: 980px) {
   .app-shell { grid-template-columns: 82px 1fr; }

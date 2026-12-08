@@ -33,6 +33,10 @@ signupForm?.addEventListener('submit', async (event) => {
     }
 
     localStorage.setItem('bubamedPersonId', String(result.PersonID));
+    localStorage.setItem('bubamedRoleCode', String(result.RoleCode));
+    localStorage.setItem('bubamedRole', result.RoleCode === '100' ? 'Patient' : result.RoleCode);
+    sessionStorage.setItem('bubamedEmail', result.Email);
+    sessionStorage.setItem('bubamedName', result.Name);
     window.location.href = 'index.html';
   } catch (error) {
     formMessage.textContent = error instanceof Error

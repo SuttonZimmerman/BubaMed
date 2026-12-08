@@ -27,7 +27,7 @@
         <a class="task-link active" href="checkup.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/></svg><span>Checkup</span>
         </a>
-        <a class="task-link" href="timeclock.html">
+        <a class="task-link" href="timeclock.html" data-staff-only>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Timeclock</span>
         </a>
       </nav>
@@ -47,16 +47,12 @@
       <header class="schedule-toolbar">
         <div class="page-heading">
           <h1>Patient checkup</h1>
-          <p>Record patient vitals for this visit.</p>
+          <p>Review checkup records and record patient vitals.</p>
         </div>
         <div class="patient-select">
           <label for="patientSelect">Select patient</label>
           <select id="patientSelect">
             <option value="">Choose a patient</option>
-            <option value="1" data-name="Jordan Lee">Jordan Lee</option>
-            <option value="2" data-name="Avery Morgan">Avery Morgan</option>
-            <option value="3" data-name="Riley Patel">Riley Patel</option>
-            <option value="4" data-name="Taylor Brooks">Taylor Brooks</option>
           </select>
         </div>
       </header>
@@ -86,7 +82,7 @@
             <span class="selected-patient-label" id="selectedPatientLabel">No patient selected</span>
           </div>
           <div class="event-list" id="checkupList">
-            <div class="event-empty">Select a patient to view or add checkup records.</div>
+            <div class="event-empty">Select a patient to view checkup records.</div>
           </div>
         </section>
       </div>

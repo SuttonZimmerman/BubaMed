@@ -27,7 +27,7 @@
         <a class="task-link" href="checkup.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/></svg><span>Checkup</span>
         </a>
-        <a class="task-link" href="timeclock.html">
+        <a class="task-link" href="timeclock.html" data-staff-only>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Timeclock</span>
         </a>
       </nav>
@@ -53,10 +53,6 @@
           <label for="patientSelect">Select patient</label>
           <select id="patientSelect">
             <option value="">Choose a patient</option>
-            <option value="1" data-name="Jordan Lee">Jordan Lee</option>
-            <option value="2" data-name="Avery Morgan">Avery Morgan</option>
-            <option value="3" data-name="Riley Patel">Riley Patel</option>
-            <option value="4" data-name="Taylor Brooks">Taylor Brooks</option>
           </select>
         </div>
       </header>
@@ -75,9 +71,9 @@
               <div class="amount-input-group">
                 <input id="medicationAmount" type="number" min="0" step="0.01" placeholder="Amount" required>
                 <select id="medicationUnit" aria-label="Amount unit">
-                  <option value="pills">Pills</option>
                   <option value="tablets">Tablets</option>
-                  <option value="milligrams">Milligrams (mg)</option>
+                  <option value="pills">Pills</option>
+                  <option value="milligrams">Milligrams</option>
                 </select>
               </div>
             </div>

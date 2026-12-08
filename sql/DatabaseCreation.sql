@@ -102,7 +102,7 @@ Create Table If Not Exists PatientMedication (
     PatientID INT Unsigned Not Null, -- Foreign Key to Persons Table
     NurseID INT Unsigned Not Null, -- Foreign Key to Persons Table
     MedicationName VarChar(255) Not Null, -- Medication Name
-    Dosage DECIMAL(6,2) Not Null, -- Dosage
+    AmountGiven VarChar(50) Not Null, -- Amount and unit given
     AdministrationTime DATETIME Not Null, -- Administration Time
 
     Constraint pk_MedicationID

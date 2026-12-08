@@ -27,7 +27,7 @@
         <a class="task-link" href="checkup.html">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/></svg><span>Checkup</span>
         </a>
-        <a class="task-link active" href="timeclock.html">
+        <a class="task-link active" href="timeclock.html" data-staff-only>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Timeclock</span>
         </a>
       </nav>
@@ -47,7 +47,7 @@
       <header class="schedule-toolbar">
         <div class="page-heading">
           <h1>Employee time clock</h1>
-          <p>Clock in and out of your shift.</p>
+          <p>Clock in and out, and record breaks during your shift.</p>
         </div>
         <div class="role-badge">Employee</div>
       </header>
@@ -85,8 +85,34 @@
             </div>
           </div>
         </section>
+
+        <section class="card time-period-card">
+          <div class="card-header">
+            <h2>Biweekly hours</h2>
+            <span class="selected-patient-label" id="payPeriodLabel">Loading pay period...</span>
+          </div>
+          <div class="time-period-summary">
+            <div>
+              <span>Hours worked, less breaks</span>
+              <strong id="periodWorkHours">—</strong>
+            </div>
+            <div>
+              <span>Hours on break</span>
+              <strong id="periodBreakHours">—</strong>
+            </div>
+          </div>
+          <div class="shift-history" id="shiftHistory" aria-live="polite">
+            <div class="event-empty">Loading shifts...</div>
+          </div>
+        </section>
       </div>
     </section>
+  </main>
+
+  <main class="access-denied" id="timeclockAccessDenied" hidden>
+    <h1>Timeclock unavailable</h1>
+    <p>The timeclock is available to nurse accounts and higher.</p>
+    <a href="index.html">Return to home</a>
   </main>
 
   <script src="js/home.js"></script>
