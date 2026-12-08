@@ -730,6 +730,7 @@ button, a { font: inherit; }
   .sidebar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; top: auto; height: 68px; display: block; padding: 8px 10px; border-top: 1px solid var(--line); border-right: 0; }
   .sidebar > .brand, .sidebar-footer { display: none; }
   .task-nav { height: 52px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .task-nav.has-admin-tasks { grid-template-columns: repeat(5, 1fr); }
   .task-link { width: auto; height: 52px; flex-direction: column; gap: 3px; font-size: 9px; }
   .task-link span { display: block; }
   .task-link svg { width: 17px; height: 17px; }

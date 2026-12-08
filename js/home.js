@@ -23,6 +23,10 @@ if (!hasAdminAccess) {
   document.querySelectorAll('[data-admin-only]').forEach((element) => {
     element.style.display = 'none';
   });
+} else {
+  document.querySelectorAll('.task-nav').forEach((navigation) => {
+    navigation.classList.add('has-admin-tasks');
+  });
 }
 
 document.querySelectorAll('[data-user-email]').forEach((element) => {
