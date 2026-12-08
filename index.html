@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BubaMed patient care dashboard.">
+  <title>Home | BubaMed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="BubaMed home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">Buba<span>Med</span></span>
+      </a>
+
+      <nav class="task-nav" aria-label="Main tasks">
+        <a class="task-link active" href="schedule.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <span>Schedule</span>
+        </a>
+        <a class="task-link" href="medication.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m10.5 4.5 9 9a4 4 0 0 1-5.7 5.7l-9-9a4 4 0 1 1 5.7-5.7Z"/><path d="m8 7 9 9"/></svg>
+          <span>Medications</span>
+        </a>
+        <a class="task-link" href="checkup.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/></svg>
+          <span>Checkup</span>
+        </a>
+        <a class="task-link" href="timeclock.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Timeclock</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar" data-user-avatar>BM</div>
+          <div class="user-info">
+            <strong data-user-email>name@bubamed.com</strong>
+            <span data-user-role>Patient</span>
+          </div>
+        </div>
+        <button class="logout-button" type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <section class="main-content">
+      <header class="topbar">
+        <div class="greeting">
+          <span id="todayDate">Monday, December 7</span>
+          <h1>Good morning, <span data-greeting-name>Welcome</span></h1>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
+          </button>
+          <div class="role-badge" data-user-role>Patient</div>
+        </div>
+      </header>
+
+      <div class="dashboard-grid">
+        <section class="card schedule-card" id="schedule">
+          <div class="card-header">
+            <h2>Today's schedule</h2>
+            <a href="#schedule">View all</a>
+          </div>
+          <div class="schedule-list">
+            <article class="schedule-item">
+              <span class="schedule-time">09:30 AM</span>
+              <span class="schedule-line"></span>
+              <div class="schedule-details"><strong>Medication review</strong><span>Room 204 · Dr. Morgan</span></div>
+              <span class="status-chip">Upcoming</span>
+            </article>
+            <article class="schedule-item">
+              <span class="schedule-time">11:00 AM</span>
+              <span class="schedule-line blue"></span>
+              <div class="schedule-details"><strong>Care team check-in</strong><span>Conference 2A</span></div>
+              <span class="status-chip">Upcoming</span>
+            </article>
+            <article class="schedule-item">
+              <span class="schedule-time">02:15 PM</span>
+              <span class="schedule-line gold"></span>
+              <div class="schedule-details"><strong>Routine checkup</strong><span>Clinic 3 · Nursing team</span></div>
+              <span class="status-chip">Scheduled</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="card quick-card">
+          <div class="card-header"><h2>Quick actions</h2></div>
+          <div class="quick-actions">
+            <button class="quick-action" type="button" onclick="window.location.href='schedule.html'"><span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><strong>View schedule</strong></button>
+            <button class="quick-action" type="button" onclick="window.location.href='medication.html'"><span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m10.5 4.5 9 9a4 4 0 0 1-5.7 5.7l-9-9a4 4 0 1 1 5.7-5.7Z"/></svg></span><strong>Medications</strong></button>
+            <button class="quick-action" type="button" onclick="window.location.href='checkup.html'"><span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span><strong>Checkup</strong></button>
+            <button class="quick-action" type="button" onclick="window.location.href='timeclock.html'"><span class="quick-action-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong>Timeclock</strong></button>
+          </div>
+        </section>
+
+        <section class="card metrics-card">
+          <div class="card-header"><h2>Care overview</h2><button type="button">Today</button></div>
+          <div class="metrics">
+            <div class="metric"><span>Appointments</span><strong>3 <small>today</small></strong></div>
+            <div class="metric"><span>Medications</span><strong>4 <small>active</small></strong></div>
+            <div class="metric"><span>Next checkup</span><strong>2:15 <small>PM</small></strong></div>
+            <div class="metric"><span>Care status</span><strong><small>On track</small></strong></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="js/home.js"></script>
+</body>
+</html>

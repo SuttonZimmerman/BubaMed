@@ -1,12 +1,12 @@
-
 // Time Clock JavaScript
 
 const API_BASE_URL = "/api/timeclock";
 
 // Get HTML elements
-const employeeIdInput = document.getElementById("employeeId");
 const clockInButton = document.getElementById("clockInButton");
 const clockOutButton = document.getElementById("clockOutButton");
+const startBreakButton = document.getElementById("startBreakButton");
+const endBreakButton = document.getElementById("endBreakButton");
 
 const statusText = document.getElementById("statusText");
 const clockInTime = document.getElementById("clockInTime");
@@ -22,7 +22,7 @@ function formatDateTime(date) {
 // Display messages
 function showMessage(text, error = false) {
     message.textContent = text;
-    message.style.color = error ? "red" : "green";
+    message.style.color = error ? "#a33b35" : "#23766d";
 }
 
 // Update current time every second
@@ -36,12 +36,7 @@ updateCurrentTime();
 
 // CLOCK IN
 async function clockIn() {
-    const employeeId = employeeIdInput.value;
-
-    if (!employeeId) {
-        showMessage("Please enter an Employee ID.", true);
-        return;
-    }
+    const employeeId = sessionStorage.getItem("bubamedPersonId") || "1";
 
     try {
         const response = await fetch(`${API_BASE_URL}/clock-in`, {
@@ -72,12 +67,7 @@ async function clockIn() {
 
 // CLOCK OUT
 async function clockOut() {
-    const employeeId = employeeIdInput.value;
-
-    if (!employeeId) {
-        showMessage("Please enter an Employee ID.", true);
-        return;
-    }
+    const employeeId = sessionStorage.getItem("bubamedPersonId") || "1";
 
     try {
         const response = await fetch(`${API_BASE_URL}/clock-out`, {
@@ -108,3 +98,13 @@ async function clockOut() {
 // BUTTON EVENTS
 clockInButton.addEventListener("click", clockIn);
 clockOutButton.addEventListener("click", clockOut);
+
+startBreakButton?.addEventListener("click", () => {
+    statusText.textContent = "On Break";
+    showMessage("Break started successfully!");
+});
+
+endBreakButton?.addEventListener("click", () => {
+    statusText.textContent = "Available";
+    showMessage("Break ended successfully!");
+});

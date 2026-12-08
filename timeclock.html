@@ -3,86 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Employee Time Clock</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: Arial, sans-serif;
-      background: #f3f4f6;
-      color: #222;
-    }
-    .clock-card {
-      width: 100%;
-      max-width: 420px;
-      padding: 28px;
-      background: white;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0,0,0,.08);
-    }
-    h1 { margin: 0 0 8px; text-align: center; }
-    .subtitle { margin: 0 0 24px; text-align: center; color: #666; }
-    label { display: block; margin-bottom: 7px; font-weight: bold; }
-    input {
-      width: 100%;
-      padding: 11px 12px;
-      margin-bottom: 16px;
-      border: 1px solid #ccc;
-      border-radius: 7px;
-      font-size: 16px;
-    }
-    .buttons { display: flex; gap: 10px; }
-    button {
-      flex: 1;
-      padding: 12px;
-      border: 0;
-      border-radius: 7px;
-      color: white;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .55; cursor: not-allowed; }
-    #clockInButton { background: #198754; }
-    #clockOutButton { background: #b02a37; }
-    .status {
-      margin-top: 22px;
-      padding: 16px;
-      border-radius: 8px;
-      background: #f3f4f6;
-    }
-    .status p { margin: 7px 0; }
-    #statusText { font-weight: bold; }
-    #message { min-height: 20px; margin-top: 16px; color: #b02a37; }
-    .current-time { text-align: center; margin: 18px 0 0; color: #555; }
-  </style>
+  <title>Time Clock | BubaMed</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <main class="clock-card">
-    <h1>Employee Time Clock</h1>
-    <p class="subtitle">Clock in and out of your shift</p>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="BubaMed home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-name">Buba<span>Med</span></span>
+      </a>
 
-    <label for="employeeId">Employee ID</label>
-    <input id="employeeId" type="number" min="1" placeholder="Enter your employee ID">
+      <nav class="task-nav" aria-label="Main tasks">
+        <a class="task-link" href="schedule.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Schedule</span>
+        </a>
+        <a class="task-link" href="medication.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m10.5 4.5 9 9a4 4 0 0 1-5.7 5.7l-9-9a4 4 0 1 1 5.7-5.7Z"/><path d="m8 7 9 9"/></svg><span>Medications</span>
+        </a>
+        <a class="task-link" href="checkup.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/></svg><span>Checkup</span>
+        </a>
+        <a class="task-link active" href="timeclock.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Timeclock</span>
+        </a>
+      </nav>
 
-    <div class="buttons">
-      <button id="clockInButton" type="button">Clock In</button>
-      <button id="clockOutButton" type="button">Clock Out</button>
-    </div>
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar" data-user-avatar>BM</div>
+          <div class="user-info"><strong data-user-email>name@bubamed.com</strong><span data-user-role>Patient</span></div>
+        </div>
+        <button class="logout-button" type="button" data-logout>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M14 3h5a2 2 0 0 1-2 2v14a2 2 0 0 1-2 2h-5"/></svg><span>Logout</span>
+        </button>
+      </div>
+    </aside>
 
-    <section class="status" aria-live="polite">
-      <p>Status: <span id="statusText">Not clocked in</sspan></p>
-      <p>Clock-in time: <span id="clockInTime">—</span></p>
-      <p>Clock-out time: <span id="clockOutTime">—</span></p>
+    <section class="main-content">
+      <header class="schedule-toolbar">
+        <div class="page-heading">
+          <h1>Employee time clock</h1>
+          <p>Clock in and out of your shift.</p>
+        </div>
+        <div class="role-badge">Employee</div>
+      </header>
+
+      <div class="schedule-layout">
+        <section class="card event-form-card">
+          <div class="card-header"><h2>Time entry</h2></div>
+          <div class="event-form">
+            <div class="time-clock-actions">
+              <button id="clockInButton" class="clock-button clock-in" type="button">Clock in</button>
+              <button id="clockOutButton" class="clock-button clock-out" type="button">Clock out</button>
+              <button id="startBreakButton" class="clock-button break-start" type="button">Start break</button>
+              <button id="endBreakButton" class="clock-button break-end" type="button">End break</button>
+            </div>
+
+            <p id="message" class="form-message" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <section class="card event-list-card">
+          <div class="card-header">
+            <h2>Current shift</h2>
+            <span class="status-chip" id="statusText">Not clocked in</span>
+          </div>
+          <div class="time-clock-status">
+            <div class="current-clock">
+              <span>Current time</span>
+              <strong id="currentTime">--:--:--</strong>
+            </div>
+            <div class="shift-times">
+              <div><span>Clock-in time</span><strong id="clockInTime">—</strong></div>
+              <div><span>Clock-out time</span><strong id="clockOutTime">—</strong></div>
+            </div>
+          </div>
+        </section>
+      </div>
     </section>
-
-    <p id="message" role="status"></p>
-    <p class="current-time">Current time: <span id="currentTime">--:--:--</span></p>
   </main>
 
-  <script src="timeclock.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/timeclock.js"></script>
 </body>
 </html>

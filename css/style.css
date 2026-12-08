@@ -1,0 +1,104 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    color: #222;
+}
+
+.clock-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+h1 {
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+.subtitle {
+    margin: 0 0 24px;
+    text-align: center;
+    color: #666;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 16px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: 0;
+    border-radius: 7px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+#clockInButton {
+    background: #198754;
+}
+
+#clockOutButton {
+    background: #b02a37;
+}
+
+.status {
+    margin-top: 22px;
+    padding: 16px;
+    border-radius: 8px;
+    background: #f3f4f6;
+}
+
+.status p {
+    margin: 7px 0;
+}
+
+#statusText {
+    font-weight: bold;
+}
+
+#message {
+    min-height: 20px;
+    margin-top: 16px;
+    color: #b02a37;
+}
+
+.current-time {
+    text-align: center;
+    margin: 18px 0 0;
+    color: #555;
+}
