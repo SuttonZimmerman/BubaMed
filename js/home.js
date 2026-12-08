@@ -149,39 +149,68 @@ function createScheduleRow({ time, title, description, status, color }) {
   return row;
 }
 
+function eventOccursOn(event, date) {
+  const repeats = String(event.DaysRepeated || '')
+    .split(',')
+    .map((day) => day.trim().toLowerCase());
+  const dayCode = new Intl.DateTimeFormat('en-US', { weekday: 'short' })
+    .format(date)
+    .toLowerCase();
+  return repeats.includes('every day') ||
+    repeats.some((day) => day.startsWith(dayCode));
+}
+
+function findNextPatientEvent(events, now) {
+  const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+  for (let daysFromNow = 0; daysFromNow <= 7; daysFromNow += 1) {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() + daysFromNow);
+    const nextEvent = events
+      .filter((event) => eventOccursOn(event, date))
+      .filter((event) => daysFromNow > 0 || event.EventTime >= currentTime)
+      .sort((left, right) => left.EventTime.localeCompare(right.EventTime))[0];
+
+    if (nextEvent) {
+      return { event: nextEvent, daysFromNow };
+    }
+  }
+
+  return null;
+}
+
 function renderPatientSchedule(events) {
-  const todayCode = new Intl.DateTimeFormat('en-US', { weekday: 'short' }).format(new Date());
-  const dayEvents = events
-    .filter((event) => {
-      const repeats = String(event.DaysRepeated || '')
-        .split(',')
-        .map((day) => day.trim().toLowerCase());
-      return repeats.includes('every day') ||
-        repeats.some((day) => day.startsWith(todayCode.toLowerCase()));
-    })
+  const now = new Date();
+  const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const scheduledEvents = [...events]
     .sort((left, right) => left.EventTime.localeCompare(right.EventTime));
 
   scheduleList.replaceChildren();
-  if (dayEvents.length === 0) {
-    setScheduleMessage('No events scheduled for today.');
+  if (scheduledEvents.length === 0) {
+    setScheduleMessage('No events are scheduled.');
   } else {
-    const currentTime = `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`;
-    dayEvents.forEach((event, index) => {
-      const isUpcoming = event.EventTime >= currentTime;
+    scheduledEvents.forEach((event, index) => {
+      const occursToday = eventOccursOn(event, now);
+      const isUpcoming = occursToday && event.EventTime >= currentTime;
+      const eventDescription = event.EventDescription || 'Scheduled event';
       scheduleList.appendChild(createScheduleRow({
         time: formatTime(event.EventTime),
         title: event.EventName,
-        description: event.EventDescription || 'Scheduled for today',
-        status: isUpcoming ? 'Upcoming' : 'Scheduled',
+        description: `${eventDescription} · ${event.DaysRepeated || 'Every day'}`,
+        status: isUpcoming ? 'Upcoming' : occursToday ? 'Today' : 'Scheduled',
         color: ['blue', 'gold'][index % 2]
       }));
     });
   }
 
-  const currentTime = `${String(new Date().getHours()).padStart(2, '0')}:${String(new Date().getMinutes()).padStart(2, '0')}`;
-  const nextEvent = dayEvents.find((event) => event.EventTime >= currentTime);
-  setMetric(1, "Today's events", String(dayEvents.length), 'scheduled');
-  setMetric(4, 'Next event', nextEvent ? formatTime(nextEvent.EventTime) : '—', nextEvent ? 'today' : 'none');
+  const nextEvent = findNextPatientEvent(scheduledEvents, now);
+  const nextEventDay = nextEvent
+    ? nextEvent.daysFromNow === 0
+      ? 'today'
+      : new Intl.DateTimeFormat('en-US', { weekday: 'short' })
+        .format(new Date(now.getFullYear(), now.getMonth(), now.getDate() + nextEvent.daysFromNow))
+    : 'none scheduled';
+  setMetric(1, 'Scheduled events', String(scheduledEvents.length), 'total');
+  setMetric(4, 'Next event', nextEvent ? formatTime(nextEvent.event.EventTime) : '—', nextEventDay);
 }
 
 function renderStaffShifts(shifts) {
@@ -228,7 +257,7 @@ async function loadPatientDashboard() {
     setScheduleMessage(scheduleResult.reason instanceof Error
       ? scheduleResult.reason.message
       : 'Unable to load your schedule.');
-    setMetric(1, "Today's events", '—', 'unavailable');
+    setMetric(1, 'Scheduled events', '—', 'unavailable');
     setMetric(4, 'Next event', '—', 'unavailable');
   }
 
@@ -294,7 +323,7 @@ async function loadStaffDashboard() {
 if (hasDashboard && !currentUserId) {
   window.location.replace('login.html');
 } else if (hasDashboard && isPatient) {
-  listTitle.textContent = "Today's schedule";
+  listTitle.textContent = 'My schedule';
   viewAllLink.href = 'schedule.html';
   overviewTitle.textContent = 'Care overview';
   overviewDate.textContent = now.toLocaleDateString(undefined, {
