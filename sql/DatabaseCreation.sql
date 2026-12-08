@@ -1,11 +1,11 @@
--- DROP TABLE IF EXISTS PatientSchedule;
--- DROP TABLE IF EXISTS PatientMedication;
--- DROP TABLE IF EXISTS PatientTest;
--- DROP TABLE IF EXISTS `Break`;
--- DROP TABLE IF EXISTS TimeClock;
--- DROP TABLE IF EXISTS Persons;
--- DROP TABLE IF EXISTS EventList;
--- DROP TABLE IF EXISTS Roles;
+ -- DROP TABLE IF EXISTS PatientSchedule;
+ -- DROP TABLE IF EXISTS PatientMedication;
+ -- DROP TABLE IF EXISTS PatientTest;
+ -- DROP TABLE IF EXISTS `Break`;
+ -- DROP TABLE IF EXISTS TimeClock;
+ -- DROP TABLE IF EXISTS Persons;
+ -- DROP TABLE IF EXISTS EventList;
+ -- DROP TABLE IF EXISTS Roles;
 
 
 
@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS Persons (
     PersonID int unsigned Not Null AUTO_INCREMENT, -- Primary Key
     Name varchar(255) Not Null, -- Person's First and Last Name
     Email varchar(255) Null, -- Person's Email Address
-    Password varchar(20) Not Null, -- Person's Password (Hashed and Salted)
+    Password varchar(255) Not Null, -- Person's Password (Hashed and Salted)
     RoleCode varchar(10) Not Null, -- Role
 
     Constraint pk_PersonID 

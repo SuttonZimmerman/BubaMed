@@ -36,7 +36,7 @@ updateCurrentTime();
 
 // CLOCK IN
 async function clockIn() {
-    const employeeId = sessionStorage.getItem("bubamedPersonId") || "1";
+    const employeeId = localStorage.getItem("bubamedPersonId") || "1";
 
     try {
         const response = await fetch(`${API_BASE_URL}/clock-in`, {
@@ -67,7 +67,7 @@ async function clockIn() {
 
 // CLOCK OUT
 async function clockOut() {
-    const employeeId = sessionStorage.getItem("bubamedPersonId") || "1";
+    const employeeId = localStorage.getItem("bubamedPersonId") || "1";
 
     try {
         const response = await fetch(`${API_BASE_URL}/clock-out`, {

@@ -10,22 +10,48 @@ passwordToggle?.addEventListener('click', () => {
   passwordToggle.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
 });
 
-loginForm?.addEventListener('submit', (event) => {
+loginForm?.addEventListener('submit', async (event) => {
   event.preventDefault();
 
-  const email = document.getElementById('email').value.trim();
+  const email = document.getElementById('email').value.trim().toLowerCase();
   const password = passwordInput.value;
+  const submitButton = loginForm.querySelector('button[type="submit"]');
 
   if (!email || !password) {
     formMessage.textContent = 'Please enter your email and password.';
     formMessage.style.color = '#a33b35';
     return;
- }
+  }
 
-  sessionStorage.setItem('bubamedEmail', email);
-  sessionStorage.setItem('bubamedRole', 'Patient');
-  sessionStorage.setItem('bubamedPersonId', '1');
-  window.location.href = 'index.html';
+  submitButton.disabled = true;
+  formMessage.textContent = 'Signing in...';
+  formMessage.style.color = '#23766d';
+
+  try {
+    const response = await fetch('/api/persons/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ Email: email, Password: password })
+    });
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || 'Unable to sign in.');
+    }
+
+    const user = result.user;
+    sessionStorage.setItem('bubamedEmail', user.Email);
+    sessionStorage.setItem('bubamedRole', user.RoleCode === '100' ? 'Patient' : user.RoleCode);
+    localStorage.setItem('bubamedPersonId', String(user.PersonID));
+    window.location.href = 'index.html';
+  } catch (error) {
+    formMessage.textContent = error instanceof Error
+      ? error.message
+      : 'Unable to sign in. Please try again.';
+    formMessage.style.color = '#a33b35';
+  } finally {
+    submitButton.disabled = false;
+  }
 });
 
 document.getElementById('forgotPassword')?.addEventListener('click', (event) => {

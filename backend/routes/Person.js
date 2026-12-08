@@ -26,37 +26,52 @@ router.get('/:id', async (req, res) => {
 });
 
 
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 
 // Create a new patient
 router.post('/', async (req, res) => {
-    const { Name, Email, Password, PhoneNum } = req.body;
+    const body = req.body || {};
+    const Name = typeof body.Name === 'string' ? body.Name.trim() : '';
+    const Email = typeof body.Email === 'string' ? body.Email.trim().toLowerCase() : '';
+    const Password = typeof body.Password === 'string' ? body.Password : '';
+
+    if (!Name || Name.length > 255) {
+        return res.status(400).json({ error: 'Enter a name of 1 to 255 characters.' });
+    }
+    if (Email.length > 255 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(Email)) {
+        return res.status(400).json({ error: 'Enter a valid email address.' });
+    }
+    if (Password.length < 8 || Buffer.byteLength(Password, 'utf8') > 72) {
+        return res.status(400).json({ error: 'Password must be at least 8 characters and no more than 72 bytes.' });
+    }
 
     try {
-        // Hash the password
+        const existing = await pool.query(
+            'SELECT PersonID FROM Persons WHERE Email = ? LIMIT 1',
+            [Email]
+        );
+        if (existing.length > 0) {
+            return res.status(409).json({ error: 'An account with that email already exists.' });
+        }
+
         const hashedPassword = await bcrypt.hash(Password, 10);
-
-        // Automatically assign the PATIENT role
-        const RoleCode = 'PATIENT';
-
-        // Insert the new patient into MariaDB
+        const RoleCode = '100';
         const result = await pool.query(
-            `INSERT INTO Persons (Name, Email, Password, PhoneNum, RoleCode)
-             VALUES (?, ?, ?, ?, ?)`,
-            [Name, Email, hashedPassword, PhoneNum, RoleCode]
+            `INSERT INTO Persons (Name, Email, Password, RoleCode)
+             VALUES (?, ?, ?, ?)`,
+            [Name, Email, hashedPassword, RoleCode]
         );
 
         res.status(201).json({
-            PersonID: result.insertId,
+            PersonID: Number(result.insertId),
             Name,
             Email,
-            PhoneNum,
             RoleCode
         });
 
     } catch (err) {
         console.error(err);
-        res.status(500).json({ error: err.message });
+        res.status(500).json({ error: 'Unable to create the account.' });
     }
 });
 

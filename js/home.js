@@ -39,6 +39,6 @@ document.querySelectorAll('.task-link').forEach((link) => {
 document.querySelector('[data-logout]')?.addEventListener('click', () => {
   sessionStorage.removeItem('bubamedEmail');
   sessionStorage.removeItem('bubamedRole');
-  sessionStorage.removeItem('bubamedPersonId');
+  localStorage.removeItem('bubamedPersonId');
   window.location.href = 'login.html';
 });
